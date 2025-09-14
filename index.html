@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz Cumpleaños</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8d7ff, #ffe8e8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+        h1 { 
+            color: #ff4d94; 
+            font-size: 3rem; 
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2); 
+            animation: latido 1s infinite alternate; 
+            margin: 10px; 
+        }
+        h2 { 
+            font-size: 2rem; 
+            color: #ff7eb9; 
+            margin-top: 10px; 
+            font-style: italic; 
+        }
+        button { 
+            margin-top: 20px; 
+            padding: 10px 20px; 
+            font-size: 1.2rem; 
+            border-radius: 10px; 
+            border: none; 
+            cursor: pointer; 
+            background-color: #ff7eb9; 
+            color: white; 
+        }
+        audio { 
+            margin-top: 20px; 
+            border-radius: 12px; 
+            display: none; /* Oculto al inicio */
+        }
+        @keyframes latido { 
+            from { transform: scale(1); } 
+            to { transform: scale(1.2); } 
+        }
+        .confetti { 
+            position: absolute; 
+            width: 12px; 
+            height: 12px; 
+            background-color: red; 
+            top: -10px; 
+            animation: caer 3s linear infinite; 
+        }
+        @keyframes caer { 
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; } 
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } 
+        }
+    </style>
+</head>
+<body>
+    <h1>🎉 ¡Feliz Cumpleaños! 🎂</h1>
+    <h2>🎶 I'm feeling 22 🎶</h2>
+
+    <!-- Botón para reproducir audio -->
+    <button id="playBtn">🎵 Reproducir canción</button>
+
+    <!-- Audio descargado -->
+    <audio id="miAudio" controls>
+        <source src="cancion.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir tu canción de cumpleaños 🎂🎶
+    </audio>
+
+    <script>
+        // Generar confeti dinámicamente
+        for (let i = 0; i < 50; i++) {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            document.body.appendChild(confetti);
+        }
+
+        // Botón para mostrar audio y reproducir desde el segundo 40
+        const btn = document.getElementById("playBtn");
+        const audio = document.getElementById("miAudio");
+        btn.addEventListener("click", () => {
+            audio.style.display = "block"; // mostrar reproductor
+            audio.currentTime = 40; // empezar desde el segundo 40
+            audio.play(); // reproducir
+            btn.style.display = "none"; // ocultar botón
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
